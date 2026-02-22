@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Wallet Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background: #0f0f13;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .dashboard {
+            max-width: 400px;
+            width: 100%;
+            background: #1a1b1f;
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .time {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .welcome-text {
+            color: #00f3ab;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Title Section */
+        .title-section {
+            margin-bottom: 24px;
+        }
+
+        .main-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub-title {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .sub-title span {
+            color: #00f3ab;
+        }
+
+        .badge {
+            background: #2a2b2f;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin-top: 8px;
+            color: #00f3ab;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #2a2b2f, #1e1f23);
+            padding: 16px;
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+
+        .stat-card.full-width {
+            grid-column: span 2;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00f3ab;
+        }
+
+        /* Referral Section */
+        .referral-section {
+            background: #25262b;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .referral-title {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .referral-link-box {
+            display: flex;
+            background: #1a1b1f;
+            border-radius: 12px;
+            padding: 8px 12px;
+            border: 1px solid #333;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .referral-link {
+            font-size: 12px;
+            color: #00f3ab;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: #00f3ab;
+            color: #000;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .action-btn {
+            background: #2a2b2f;
+            border: 1px solid #333;
+            padding: 12px 24px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #00f3ab;
+            color: #000;
+            border-color: #00f3ab;
+        }
+
+        /* Social Groups */
+        .social-section {
+            margin-bottom: 24px;
+        }
+
+        .social-card {
+            background: #25262b;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-info h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .social-info p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .join-btn {
+            background: #00f3ab;
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 16px;
+            border-top: 1px solid #333;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #666;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #00f3ab;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        /* Utility Classes */
+        .mt-2 {
+            margin-top: 8px;
+        }
+
+        .text-small {
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="header">
+            <span class="time">12:23</span>
+            <span class="welcome-text">WELCOME TO RICH WALLET</span>
+        </div>
+
+        <!-- Title Section -->
+        <div class="title-section">
+            <div class="main-title">Welcome back, Vivian</div>
+            <div class="sub-title">
+                RICH WALLET | <span>Dashboard</span>
+            </div>
+            <div class="badge">Investor</div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Account Balance</div>
+                <div class="stat-value">23,000</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Deposits</div>
+                <div class="stat-value">230,000</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Earnings</div>
+                <div class="stat-value">119,000</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Withdrawals</div>
+                <div class="stat-value">96,000</div>
+            </div>
+        </div>
+
+        <!-- Referral Section -->
+        <div class="referral-section">
+            <div class="referral-title">Your Referral Link</div>
+            <div class="text-small">Build your team using the referral link below</div>
+            <div class="referral-link-box mt-2">
+                <span class="referral-link">https://rich-wallet.com/register?ref=vivian</span>
+                <button class="copy-btn" onclick="copyToClipboard()">Copy</button>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn">Top-Up</button>
+            <button class="action-btn">Re-invest</button>
+            <button class="action-btn">Withdraw</button>
+            <button class="action-btn">Records</button>
+        </div>
+
+        <!-- Social Groups -->
+        <div class="social-section">
+            <div class="social-card">
+                <div class="social-info">
+                    <h4>WhatsApp Group</h4>
+                    <p>Join our official WhatsApp community</p>
+                </div>
+                <button class="join-btn">Join</button>
+            </div>
+            <div class="social-card">
+                <div class="social-info">
+                    <h4>Telegram Group</h4>
+                    <p>Get updates and announcements</p>
+                </div>
+                <button class="join-btn">Join</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">📦</span>
+                <span>Packages</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span>Referrals</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">⬇️</span>
+                <span>Download</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const linkText = 'https://rich-wallet.com/register?ref=vivian';
+            navigator.clipboard.writeText(linkText).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>#80FF00
